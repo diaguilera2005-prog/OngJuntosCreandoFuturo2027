@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Galería - ONG</title>
+<title>Galería - ONG Juntos Creando Futuro</title>
 <link rel="stylesheet" href="styles.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -11,11 +11,16 @@
 
 <nav>
   <div class="nav-brand">
-    <h2>ONG JUNTOS CREANDO FUTURO</h2>
     <img src="img/logo.png" alt="Logo ONG Juntos Creando Futuro" class="logo">
+    <h2>ONG JUNTOS CREANDO FUTURO</h2>
   </div>
-  <div>
-    <a href="index.html">← Volver al inicio</a>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Inicio</a>
+    <a href="nosotros.html">Quiénes somos</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="galeria.html">Nuestra Galería</a>
+    <a href="documentos.html">Documentos</a>
   </div>
 </nav>
 
@@ -52,6 +57,7 @@
     <img src="img/foto27.jpg" alt="Actividad 27">
   </div>
 </section>
+
 <div id="lightbox" class="lightbox" aria-hidden="true">
   <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
   <button type="button" class="lightbox-prev" aria-label="Foto anterior">&#10094;</button>
@@ -105,6 +111,7 @@
   });
 })();
 </script>
+
 <footer class="site-footer">
   <div class="footer-content">
     <div class="footer-brand">
@@ -129,5 +136,6 @@
   </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
