@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ONG JUNTOS CREANDO FUTURO</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <img src="img/logo.png" alt="Logo ONG Juntos Creando Futuro" class="logo">
+    <h2>ONG JUNTOS CREANDO FUTURO</h2>
+  </div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Inicio</a>
+    <a href="nosotros.html">Quiénes somos</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="galeria.html">Nuestra Galería</a>
+    <a href="documentos.html">Visita Nuestros documentos</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="overlay">
+
+    <h1>Transformando el futuro de la infancia</h1>
+
+    <div class="slider">
+
+      <div class="slides">
+
+        <div class="slide active">
+          <h2>Nuestra Misión</h2>
+          <p>Apoyar a niños, niñas y adolescentes, en situación de vulnerabilidad.</p>
+          <a href="nosotros.html" class="btn">Ver más</a>
+        </div>
+
+        <div class="slide">
+          <h2>Nuestra Visión</h2>
+          <p>Garantizar que ningún niño quede atrás, promoviendo una infancia digna, segura y con igualdad.</p>
+          <a href="nosotros.html" class="btn">Ver más</a>
+        </div>
+
+        <div class="slide">
+          <h2>Transparencia</h2>
+          <p>Consulta nuestros documentos y estados financieros.</p>
+          <a href="documentos.html" class="btn">Ver más</a>
+        </div>
+
+      </div>
+
+      <div class="dots">
+        <span onclick="moveSlide(0)" class="dot active"></span>
+        <span onclick="moveSlide(1)" class="dot"></span>
+        <span onclick="moveSlide(2)" class="dot"></span>
+      </div>
+
+    </div>
+
+    <p>Apoyamos a niños y familias</p>
+
+  </div>
+</section>
+
+<a href="https://wa.me/56942735284?text=Hola%20me%20gustaria%20ayudar%20a%20la%20ONG"
+   target="_blank"
+   class="whatsapp-btn">
+  <img src="img/whatsapp.png" alt="WhatsApp" class="whatsapp-icon">
+</a>
+
+<button id="chatBtn">💬</button>
+
+<div id="chatBox">
+  <div id="messages"></div>
+  <button onclick="responder('quienes son')">¿Quiénes somos?</button>
+  <button onclick="responder('mision')">Misión</button>
+  <button onclick="responder('vision')">Visión</button>
+  <button onclick="responder('contacto')">Contacto</button>
+  <button onclick="responder('direccion')">Dirección</button>
+  <button onclick="responder('que escribo para contactarlos')">Qué escribo para contactarlos</button>
+  <input type="text" id="userInput" placeholder="Escribe...">
+</div>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="img/logo.png" alt="Logo ONG Juntos Creando Futuro" class="footer-logo">
+      <div>
+        <strong>ONG Juntos Creando Futuro</strong>
+        <span>Los Ángeles, Chile</span>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Quiénes somos</a>
+      <a href="galeria.html">Galería</a>
+      <a href="documentos.html">Documentos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+
+    <p class="footer-copy">
+      &copy; 2026 ONG Juntos Creando Futuro · Todos los derechos reservados.
+    </p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
