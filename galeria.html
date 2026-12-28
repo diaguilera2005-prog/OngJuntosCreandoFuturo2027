@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galería - ONG</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="pagina-galeria">
+
+<nav>
+  <div class="nav-brand">
+    <h2>ONG JUNTOS CREANDO FUTURO</h2>
+    <img src="img/logo.png" alt="Logo ONG Juntos Creando Futuro" class="logo">
+  </div>
+  <div>
+    <a href="index.html">← Volver al inicio</a>
+  </div>
+</nav>
+
+<section class="galeria-section">
+  <h1>Nuestra Galería</h1>
+  <p>Aquí podrás ver imágenes de nuestras actividades</p>
+
+  <div class="galeria-grid">
+    <img src="img/foto1.jpg" alt="Actividad 1">
+    <img src="img/foto2.jpg" alt="Actividad 2">
+    <img src="img/foto3.jpg" alt="Actividad 3">
+    <img src="img/foto4.jpg" alt="Actividad 4">
+    <img src="img/foto5.jpg" alt="Actividad 5">
+    <img src="img/foto6.jpg" alt="Actividad 6">
+    <img src="img/foto7.jpg" alt="Actividad 7">
+    <img src="img/foto8.jpg" alt="Actividad 8">
+    <img src="img/foto9.jpg" alt="Actividad 9">
+    <img src="img/foto10.jpg" alt="Actividad 10">
+    <img src="img/foto11.jpg" alt="Actividad 11">
+    <img src="img/foto12.jpg" alt="Actividad 12">
+    <img src="img/foto13.jpg" alt="Actividad 13">
+    <img src="img/foto14.jpg" alt="Actividad 14">
+    <img src="img/foto15.jpg" alt="Actividad 15">
+    <img src="img/foto16.jpg" alt="Actividad 16">
+    <img src="img/foto17.jpeg" alt="Actividad 17">
+    <img src="img/Nueva carpeta/foto19.jpg" alt="Actividad 19">
+    <img src="img/Nueva carpeta/foto20.jpg" alt="Actividad 20">
+    <img src="img/foto21.jpg" alt="Actividad 21">
+    <img src="img/foto22.jpg" alt="Actividad 22">
+    <img src="img/foto23.jpg" alt="Actividad 23">
+    <img src="img/foto24.jpg" alt="Actividad 24">
+    <img src="img/foto25.jpg" alt="Actividad 25">
+    <img src="img/foto26.jpg" alt="Actividad 26">
+    <img src="img/foto27.jpg" alt="Actividad 27">
+  </div>
+</section>
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="Foto anterior">&#10094;</button>
+  <img id="lightboxImg" src="" alt="Vista ampliada">
+  <button type="button" class="lightbox-next" aria-label="Foto siguiente">&#10095;</button>
+</div>
+
+<script>
+(() => {
+  const imgs = Array.from(document.querySelectorAll(".galeria-grid img"));
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const btnClose = lightbox.querySelector(".lightbox-close");
+  const btnPrev = lightbox.querySelector(".lightbox-prev");
+  const btnNext = lightbox.querySelector(".lightbox-next");
+  let currentIndex = 0;
+
+  function openAt(index) {
+    currentIndex = (index + imgs.length) % imgs.length;
+    const target = imgs[currentIndex];
+    lightboxImg.src = target.currentSrc || target.src;
+    lightboxImg.alt = target.alt || "Foto ampliada";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImg.src = "";
+  }
+
+  imgs.forEach((img, i) => {
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", () => openAt(i));
+  });
+
+  btnClose.addEventListener("click", closeLightbox);
+  btnPrev.addEventListener("click", (e) => { e.stopPropagation(); openAt(currentIndex - 1); });
+  btnNext.addEventListener("click", (e) => { e.stopPropagation(); openAt(currentIndex + 1); });
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") openAt(currentIndex - 1);
+    if (e.key === "ArrowRight") openAt(currentIndex + 1);
+  });
+})();
+</script>
+
+</body>
+</html>
